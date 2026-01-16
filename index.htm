@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>تطبيق تفاعلي | القسمة (١) — الصف الثالث</title>
+<link rel="icon" href="logo.png" type="image/png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,6 +24,29 @@
       --shadow: 0 14px 40px rgba(0,0,0,.35);
       --radius:18px;
     }
+   /* ✅ الشعار */
+.logo{
+  width:56px;
+  height:56px;
+  border-radius:14px;
+  background:#fff;
+  padding:6px;
+  object-fit:contain;
+  border:1px solid rgba(0,0,0,.15);
+  box-shadow:0 10px 25px rgba(0,0,0,.18);
+}
+    .logo-mini{
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  background:#fff;
+  padding:4px;
+  object-fit:contain;
+  border:1px solid rgba(0,0,0,.15);
+  box-shadow:0 8px 18px rgba(0,0,0,.16);
+}
+
+ 
     select{
   background:#ffffff !important;
   color:#111111 !important;
@@ -265,7 +289,9 @@ select option{
   <div class="wrap">
     <header>
       <div class="title">
-        <div class="badge">÷</div>
+        <img src="logo.png" alt="شعار ملتقى التعليم التفاعلي" class="logo">
+<div class="badge">÷</div>
+        
         <div>
           <h1>تطبيق تفاعلي — القسمة (١) | الصف الثالث</h1>
           <div class="sub">اختاري الدرس من القائمة، وستظهر أسئلة وألعاب خاصة به فقط ✅</div>
@@ -1673,3 +1699,4 @@ oAnswer.addEventListener('keydown', (e)=>{ if (e.key === 'Enter') checkOperation
 </script>
 </body>
 </html>
+
