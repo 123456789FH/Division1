@@ -1,0 +1,1675 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>تطبيق تفاعلي | القسمة (١) — الصف الثالث</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b1020;
+      --text:#eef3ff;
+      --muted:#b7c3e6;
+      --accent:#65d6a7;
+      --accent2:#66a6ff;
+      --warn:#ffd166;
+      --bad:#ff5d5d;
+      --good:#4ee39a;
+      --border:rgba(255,255,255,.12);
+      --shadow: 0 14px 40px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    select{
+  background:#ffffff !important;
+  color:#111111 !important;
+}
+select option{
+  background:#ffffff !important;
+  color:#111111 !important;
+}
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:"Tajawal", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 20% 10%, rgba(102,166,255,.22), transparent 60%),
+        radial-gradient(700px 450px at 80% 15%, rgba(101,214,167,.18), transparent 60%),
+        radial-gradient(900px 600px at 50% 90%, rgba(255,209,102,.10), transparent 60%),
+        var(--bg);
+      min-height:100vh;
+    }
+
+    .wrap{max-width:1100px;margin:0 auto;padding:18px;}
+    header{
+      display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+      padding:16px 16px 8px;
+    }
+    .title{display:flex;gap:12px;align-items:center;}
+    .badge{
+      width:48px;height:48px;border-radius:14px;
+      background:linear-gradient(135deg, rgba(101,214,167,.18), rgba(102,166,255,.18));
+      border:1px solid var(--border);
+      display:grid;place-items:center;
+      box-shadow:var(--shadow);
+      font-weight:800;
+      letter-spacing:.5px;
+    }
+    h1{margin:0;font-size:1.25rem}
+    .sub{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+
+    .hud{
+      display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end;
+    }
+    .pill{
+      background:rgba(255,255,255,.06);
+      border:1px solid var(--border);
+      border-radius:999px;
+      padding:10px 12px;
+      display:flex;gap:8px;align-items:center;
+      box-shadow:0 10px 25px rgba(0,0,0,.18);
+    }
+    .pill strong{font-weight:900}
+    .pill .dot{
+      width:10px;height:10px;border-radius:99px;background:var(--accent);
+      box-shadow:0 0 0 4px rgba(101,214,167,.12);
+    }
+
+    nav{
+      margin:8px 0 14px;
+      padding:12px;
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      display:flex;gap:10px;flex-wrap:wrap;
+    }
+    .tab{
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:14px;
+      cursor:pointer;
+      transition:.15s transform, .15s background;
+      font-weight:800;
+      user-select:none;
+    }
+    .tab:hover{transform:translateY(-1px); background:rgba(255,255,255,.07)}
+    .tab.active{
+      background:linear-gradient(135deg, rgba(101,214,167,.18), rgba(102,166,255,.16));
+      border-color:rgba(101,214,167,.35);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:14px;
+    }
+    @media (max-width: 900px){ .grid{grid-template-columns:1fr} }
+
+    .card{
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:14px;
+    }
+    .card h2{
+      margin:0 0 8px;
+      font-size:1.08rem;
+      display:flex;align-items:center;gap:10px;
+    }
+    .card h2 small{color:var(--muted);font-weight:700}
+    .hint{color:var(--muted);line-height:1.75;margin:8px 0 0}
+    .sep{height:1px;background:var(--border);margin:12px 0}
+
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    label{color:var(--muted);font-weight:900}
+    input[type="range"]{width:220px}
+    input[type="text"], select{
+      width:220px;max-width:100%;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:rgba(0,0,0,.18);
+      color:var(--text);
+      outline:none;
+      font-size:1rem;
+      font-weight:900;
+    }
+
+    .btn{
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:900;
+      transition:.15s transform, .15s background;
+      user-select:none;
+    }
+    .btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.09)}
+    .btn.primary{
+      border-color:rgba(101,214,167,.4);
+      background:linear-gradient(135deg, rgba(101,214,167,.18), rgba(101,214,167,.08));
+    }
+    .btn.blue{
+      border-color:rgba(102,166,255,.45);
+      background:linear-gradient(135deg, rgba(102,166,255,.18), rgba(102,166,255,.08));
+    }
+    .btn.warn{
+      border-color:rgba(255,209,102,.45);
+      background:linear-gradient(135deg, rgba(255,209,102,.16), rgba(255,209,102,.08));
+    }
+
+    .view{display:none}
+    .view.active{display:block}
+
+    .feedback{
+      margin-top:10px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:rgba(0,0,0,.18);
+      padding:12px;
+    }
+    .feedback.good{border-color:rgba(78,227,154,.5); background:rgba(78,227,154,.08)}
+    .feedback.bad{border-color:rgba(255,93,93,.5); background:rgba(255,93,93,.08)}
+    .feedback.warn{border-color:rgba(255,209,102,.5); background:rgba(255,209,102,.08)}
+    .feedback h3{margin:0 0 6px;font-size:1rem}
+    .feedback .mini{color:var(--muted);line-height:1.75}
+    .bullets{margin:8px 0 0; padding:0 16px; color:var(--text); line-height:1.8}
+    .bullets li{margin:4px 0}
+
+    .groups{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap:10px;
+      margin-top:10px;
+    }
+    .groupBox{
+      border:1px dashed rgba(255,255,255,.20);
+      border-radius:14px;
+      padding:10px;
+      background:rgba(255,255,255,.03);
+      min-height:92px;
+    }
+    .groupTitle{font-weight:900; color:var(--muted); display:flex;justify-content:space-between;gap:8px}
+    .dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .dotItem{
+      width:14px;height:14px;border-radius:99px;
+      background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.85), rgba(255,255,255,.15));
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow:0 6px 14px rgba(0,0,0,.2);
+    }
+
+    .mcq{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:10px;
+    }
+    @media (max-width:650px){ .mcq{grid-template-columns:1fr} }
+    .choice{
+      padding:12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.04);
+      cursor:pointer;
+      font-weight:900;
+      text-align:center;
+      transition:.15s transform, .15s background;
+      user-select:none;
+    }
+    .choice:hover{transform:translateY(-1px); background:rgba(255,255,255,.07)}
+
+    .table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.03);
+    }
+    .table th, .table td{
+      padding:10px 12px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      font-weight:900;
+    }
+    .table th{color:var(--muted);text-align:right}
+    .table tr:last-child td{border-bottom:none}
+
+    footer{
+      margin-top:16px;
+      padding:14px;
+      color:var(--muted);
+      text-align:center;
+      font-size:.95rem;
+      opacity:.95;
+    }
+    .kbd{
+      padding:2px 8px;border:1px solid var(--border);
+      border-radius:10px;background:rgba(255,255,255,.05);color:var(--text);font-weight:900
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <div class="badge">÷</div>
+        <div>
+          <h1>تطبيق تفاعلي — القسمة (١) | الصف الثالث</h1>
+          <div class="sub">اختاري الدرس من القائمة، وستظهر أسئلة وألعاب خاصة به فقط ✅</div>
+        </div>
+      </div>
+
+      <div class="hud">
+        <div class="pill"><span class="dot"></span><span>النقاط: <strong id="points">٠</strong></span></div>
+        <div class="pill"><span class="dot" style="background:var(--accent2);box-shadow:0 0 0 4px rgba(102,166,255,.12)"></span><span>سلسلة الإجابات الصحيحة: <strong id="streak">٠</strong></span></div>
+        <div class="pill"><span class="dot" style="background:var(--warn);box-shadow:0 0 0 4px rgba(255,209,102,.12)"></span><span>الأفضل: <strong id="best">٠</strong></span></div>
+      </div>
+    </header>
+
+    <nav>
+      <div class="tab active" data-view="v-discover">اكتشف معنى القسمة</div>
+      <div class="tab" data-view="v-distribute">لعبة: وزّع بالتساوي</div>
+      <div class="tab" data-view="v-mcq">أسئلة تفاعلية (اختيار من متعدد)</div>
+      <div class="tab" data-view="v-family">لعبة: عائلة الحقائق</div>
+      <div class="tab" data-view="v-operation">مهارة: أختار العملية المناسبة</div>
+      <div class="tab" data-view="v-vocab">المفردات</div>
+    </nav>
+
+    <!-- شريط اختيار الدرس -->
+    <section class="card" id="lessonBar" style="margin:0 0 14px;">
+      <div class="row" style="justify-content:space-between;align-items:center;">
+        <div class="row">
+          <label for="lessonSelect">اختيار الدرس:</label>
+          <select id="lessonSelect"></select>
+          <button class="btn" id="lessonReset">كل الدروس</button>
+        </div>
+        <div class="pill">
+          <span class="dot" style="background:var(--accent2);box-shadow:0 0 0 4px rgba(102,166,255,.12)"></span>
+          <span>الدرس الحالي: <strong id="lessonLabel">كل الدروس (متنوع)</strong></span>
+        </div>
+      </div>
+      <div class="hint" id="lessonHint" style="margin-top:10px;"></div>
+    </section>
+
+    <!-- VIEW: DISCOVER -->
+    <section class="view active" id="v-discover">
+      <div class="grid">
+        <div class="card">
+          <h2>الفكرة العامة <small>ما القسمة؟</small></h2>
+          <div class="hint">
+            القسمة تعني <b>توزيع الأشياء بالتساوي</b> أو <b>تجميعها في مجموعات متساوية</b>.
+          </div>
+          <div class="sep"></div>
+
+          <div class="row">
+            <label>عدد الأشياء (المقسوم):</label>
+            <input type="range" id="d-total" min="0" max="60" value="12" />
+            <strong id="d-total-val">١٢</strong>
+          </div>
+
+          <div class="row" style="margin-top:10px;">
+            <label>عدد المجموعات (المقسوم عليه):</label>
+            <input type="range" id="d-groups" min="1" max="10" value="3" />
+            <strong id="d-groups-val">٣</strong>
+          </div>
+
+          <div class="row" style="margin-top:12px;">
+            <button class="btn warn" id="d-make-divisible">اجعلها قابلة للقسمة</button>
+            <button class="btn blue" id="d-random">مثال عشوائي</button>
+          </div>
+
+          <div class="feedback" id="d-summary" style="margin-top:12px;">
+            <h3>جملة القسمة:</h3>
+            <div class="mini" id="d-eq"></div>
+            <ul class="bullets" id="d-explain"></ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>تمثيل المجموعات المتساوية <small>شاهد التوزيع</small></h2>
+          <div class="hint">نوزع <span class="kbd" id="d-k-total">١٢</span> عنصرًا على <span class="kbd" id="d-k-groups">٣</span> مجموعات بالتساوي.</div>
+          <div class="groups" id="d-groups-ui"></div>
+          <div class="sep"></div>
+          <div class="hint">
+            ✅ <b>تحقق بالضرب:</b> إذا كان <b>المقسوم عليه × ناتج القسمة = المقسوم</b> فالإجابة صحيحة.
+            <br>✅ <b>تحقق بالطرح المتكرر:</b> نطرح <b>المقسوم عليه</b> مرات متساوية حتى نصل إلى <b>٠</b>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: DISTRIBUTE -->
+    <section class="view" id="v-distribute">
+      <div class="grid">
+        <div class="card">
+          <h2>لعبة وزّع بالتساوي <small>حسب الدرس المختار</small></h2>
+          <div class="hint">
+            هذه اللعبة تتغير تلقائيًا حسب الدرس من القائمة المنسدلة.
+            (القسمة على ٢/٥/١٠، علاقة القسمة بالطرح، قواعد الصفر والواحد…)
+          </div>
+          <div class="sep"></div>
+
+          <div class="row">
+            <button class="btn blue" id="g-new">سؤال جديد</button>
+            <button class="btn" id="g-deal">وزّع قطعة</button>
+            <button class="btn warn" id="g-auto">توزيع تلقائي</button>
+            <button class="btn" id="g-reset">إعادة التوزيع</button>
+          </div>
+
+          <div class="feedback" id="g-story" style="margin-top:12px;">
+            <h3>الموقف الواقعي:</h3>
+            <div class="mini" id="g-text"></div>
+          </div>
+
+          <div class="row" style="margin-top:12px;">
+            <label>إجابتك (ناتج القسمة):</label>
+            <input type="text" id="g-answer" placeholder="مثال: ٤" inputmode="numeric" />
+            <button class="btn primary" id="g-check">تحقق</button>
+          </div>
+
+          <div class="feedback" id="g-feedback" style="display:none;"></div>
+        </div>
+
+        <div class="card">
+          <h2>المجموعات <small>شاهد التوزيع</small></h2>
+          <div class="hint" id="g-hint"></div>
+          <div class="groups" id="g-ui"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: MCQ -->
+    <section class="view" id="v-mcq">
+      <div class="grid">
+        <div class="card">
+          <h2>أسئلة اختيار من متعدد <small>خاصة بالدرس المختار</small></h2>
+          <div class="hint">
+            الدرس الحالي: <span class="kbd" data-lesson-label>كل الدروس (متنوع)</span>
+          </div>
+          <div class="sep"></div>
+
+          <div class="row">
+            <button class="btn blue" id="q-new">سؤال جديد</button>
+          </div>
+
+          <div class="feedback" id="q-box" style="margin-top:12px;">
+            <h3 id="q-title">السؤال</h3>
+            <div class="mini" id="q-text"></div>
+          </div>
+
+          <div class="mcq" id="q-choices"></div>
+
+          <div class="feedback" id="q-feedback" style="display:none;"></div>
+        </div>
+
+        <div class="card">
+          <h2>نصيحة ذكية <small>كيف أتحقق؟</small></h2>
+          <div class="hint">
+            ✅ تحقّق بالضرب: <b>المقسوم عليه × ناتج القسمة = المقسوم</b><br>
+            ✅ أو بالطرح المتكرر حتى تصل إلى <b>٠</b>.
+          </div>
+
+          <div class="sep"></div>
+          <table class="table">
+            <thead>
+              <tr><th>رمز</th><th>المعنى</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>÷</td><td>قسمة</td></tr>
+              <tr><td>×</td><td>ضرب (للتحقق من القسمة)</td></tr>
+              <tr><td>−</td><td>طرح متكرر (طريقة أخرى للتحقق)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: FACT FAMILY -->
+    <section class="view" id="v-family">
+      <div class="grid">
+        <div class="card">
+          <h2>لعبة عائلة الحقائق <small>الضرب ↔ القسمة</small></h2>
+          <div class="hint">
+            تظهر تلقائيًا فقط عند اختيار: <b>علاقة القسمة بالضرب</b> أو <b>كل الدروس</b>.
+          </div>
+          <div class="sep"></div>
+
+          <div class="row">
+            <button class="btn blue" id="f-new">عائلة جديدة</button>
+            <button class="btn primary" id="f-check">تحقق</button>
+          </div>
+
+          <div class="sep"></div>
+
+          <table class="table">
+            <tbody>
+              <tr>
+                <th id="f-eq1"></th>
+                <td><input type="text" id="f-a1" placeholder="؟" inputmode="numeric"></td>
+              </tr>
+              <tr>
+                <th id="f-eq2"></th>
+                <td><input type="text" id="f-a2" placeholder="؟" inputmode="numeric"></td>
+              </tr>
+              <tr>
+                <th id="f-eq3"></th>
+                <td><input type="text" id="f-a3" placeholder="؟" inputmode="numeric"></td>
+              </tr>
+              <tr>
+                <th id="f-eq4"></th>
+                <td><input type="text" id="f-a4" placeholder="؟" inputmode="numeric"></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="feedback" id="f-feedback" style="display:none;"></div>
+        </div>
+
+        <div class="card">
+          <h2>فكرة سريعة <small>لماذا نربطها بالضرب؟</small></h2>
+          <div class="hint">
+            القسمة هي “عكس” الضرب. فإذا كان:
+            <br><br>
+            <b>عدد المجموعات × ما في كل مجموعة = المجموع</b>
+            <br>
+            إذن:
+            <br>
+            <b>المجموع ÷ عدد المجموعات = ما في كل مجموعة</b>
+          </div>
+          <div class="sep"></div>
+          <div class="hint" id="f-real"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: CHOOSE OPERATION -->
+    <section class="view" id="v-operation">
+      <div class="grid">
+        <div class="card">
+          <h2>مهارة حل المسألة <small>حسب الدرس المختار</small></h2>
+          <div class="hint">
+            الدرس الحالي: <span class="kbd" data-lesson-label>كل الدروس (متنوع)</span>
+          </div>
+          <div class="sep"></div>
+
+          <div class="row">
+            <button class="btn blue" id="o-new">مسألة جديدة</button>
+          </div>
+
+          <div class="feedback" id="o-box" style="margin-top:12px;">
+            <h3>المسألة:</h3>
+            <div class="mini" id="o-text"></div>
+          </div>
+
+          <div class="row" style="margin-top:12px;">
+            <button class="btn" id="o-choose-div">قسمة ÷</button>
+            <button class="btn" id="o-choose-mul">ضرب ×</button>
+            <button class="btn" id="o-choose-sub">طرح −</button>
+          </div>
+
+          <div class="row" style="margin-top:10px;">
+            <label>إجابتك:</label>
+            <input type="text" id="o-answer" placeholder="اكتب العدد" inputmode="numeric">
+            <button class="btn primary" id="o-check">تحقق</button>
+          </div>
+
+          <div class="feedback" id="o-feedback" style="display:none;"></div>
+        </div>
+
+        <div class="card">
+          <h2>علامات تساعدك <small>كيف أعرف أنها قسمة؟</small></h2>
+          <ul class="bullets">
+            <li>إذا رأيت: <b>توزيع بالتساوي</b> أو <b>مجموعات متساوية</b> أو <b>لكل واحد</b> ➜ غالبًا <b>قسمة</b>.</li>
+            <li>إذا رأيت: <b>في كل مجموعة</b> وتريد <b>المجموع</b> ➜ غالبًا <b>ضرب</b>.</li>
+            <li>إذا رأيت: <b>أعطى</b> أو <b>بقي</b> أو <b>نقص</b> ➜ غالبًا <b>طرح</b>.</li>
+          </ul>
+          <div class="sep"></div>
+          <div class="hint">تذكير: يمكنك دائمًا التحقق من القسمة بالضرب 👌</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: VOCAB -->
+    <section class="view" id="v-vocab">
+      <div class="grid">
+        <div class="card">
+          <h2>المفردات <small>مهمّة جدًا</small></h2>
+          <table class="table">
+            <thead>
+              <tr><th>المفردة</th><th>المعنى المبسّط</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>القسمة</b></td><td>توزيع أو تجميع الأشياء في مجموعات متساوية</td></tr>
+              <tr><td><b>المقسوم</b></td><td>العدد الذي نريد توزيعه (عدد الأشياء كلها)</td></tr>
+              <tr><td><b>المقسوم عليه</b></td><td>عدد المجموعات أو عدد الأشخاص</td></tr>
+              <tr><td><b>ناتج القسمة</b></td><td>كم في كل مجموعة</td></tr>
+              <tr><td><b>الحقائق المترابطة</b></td><td>عائلة حقائق تجمع الضرب والقسمة لنفس الأعداد</td></tr>
+            </tbody>
+          </table>
+          <div class="sep"></div>
+          <div class="row">
+            <button class="btn blue" data-go="v-distribute">اذهب للعبة التوزيع</button>
+            <button class="btn" data-go="v-family">اذهب لعائلة الحقائق</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>نشاط سريع <small>جرّب في الواقع</small></h2>
+          <div class="hint">
+            خذوا <b>١٢</b> قطعة (أزرار/مكعبات) ووزعوها على <b>٣</b> صحون بالتساوي.
+            ثم تحققوا بالضرب: <b>٣ × ٤ = ١٢</b>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      أ/ فاطمة هزازي , ملتقى معلمي ومعلمات الرياضيات , ملتقى التعليم التفاعلي
+    </footer>
+  </div>
+
+<script>
+/* =========================
+   أدوات الأرقام العربية
+========================= */
+const AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+const AR_DIGITS_ALT = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+
+function toArabicDigits(value){
+  const s = String(value);
+  return s.replace(/\d/g, d => AR_DIGITS[Number(d)]);
+}
+function normalizeDigits(str){
+  if (str == null) return '';
+  let s = String(str).trim();
+  for (let i=0;i<10;i++){
+    s = s.split(AR_DIGITS[i]).join(String(i));
+    s = s.split(AR_DIGITS_ALT[i]).join(String(i));
+  }
+  s = s.replace(/[^\d\-]/g,'');
+  return s;
+}
+function parseStudentNumber(str){
+  const n = Number(normalizeDigits(str));
+  return Number.isFinite(n) ? n : NaN;
+}
+
+const AR_WORDS_0_20 = {
+  0:'صفر', 1:'واحد', 2:'اثنان', 3:'ثلاثة', 4:'أربعة', 5:'خمسة',
+  6:'ستة', 7:'سبعة', 8:'ثمانية', 9:'تسعة', 10:'عشرة',
+  11:'أحد عشر', 12:'اثنا عشر', 13:'ثلاثة عشر', 14:'أربعة عشر', 15:'خمسة عشر',
+  16:'ستة عشر', 17:'سبعة عشر', 18:'ثمانية عشر', 19:'تسعة عشر', 20:'عشرون'
+};
+function numWord(n){ return AR_WORDS_0_20[n] ? AR_WORDS_0_20[n] : null; }
+function showNum(n){
+  const w = numWord(n);
+  return w ? `${toArabicDigits(n)} (${w})` : toArabicDigits(n);
+}
+
+/* =========================
+   نقاط + سلسلة
+========================= */
+const score = { points: 0, streak: 0, best: 0 };
+function updateHUD(){
+  document.getElementById('points').textContent = toArabicDigits(score.points);
+  document.getElementById('streak').textContent = toArabicDigits(score.streak);
+  document.getElementById('best').textContent = toArabicDigits(score.best);
+}
+function markCorrect(){
+  score.points += 10;
+  score.streak += 1;
+  score.best = Math.max(score.best, score.streak);
+  updateHUD();
+}
+function markWrong(){
+  score.streak = 0;
+  updateHUD();
+}
+
+/* =========================
+   متغير الدرس المختار
+========================= */
+let selectedLessonId = 'mixed';
+
+/* =========================
+   تنقّل التبويبات + إخفاء غير المناسب حسب الدرس
+========================= */
+const tabs = Array.from(document.querySelectorAll('.tab'));
+const views = Array.from(document.querySelectorAll('.view'));
+
+function firstVisibleView(){
+  const t = tabs.find(t => t.style.display !== 'none');
+  return t ? t.dataset.view : 'v-discover';
+}
+
+function setView(id){
+  const targetTab = tabs.find(t => t.dataset.view === id);
+  if (!targetTab || targetTab.style.display === 'none'){
+    id = firstVisibleView();
+  }
+  tabs.forEach(t => t.classList.toggle('active', t.dataset.view === id));
+  views.forEach(v => v.classList.toggle('active', v.id === id));
+}
+tabs.forEach(t => t.addEventListener('click', () => setView(t.dataset.view)));
+
+document.querySelectorAll('[data-go]').forEach(btn=>{
+  btn.addEventListener('click', ()=> setView(btn.dataset.go));
+});
+
+function setTabVisible(viewId, visible){
+  const tab = tabs.find(t => t.dataset.view === viewId);
+  if (tab) tab.style.display = visible ? '' : 'none';
+}
+
+function applyTabVisibility(){
+  // يظهر "عائلة الحقائق" فقط عندما الدرس مناسب لها
+  const showFamily = (selectedLessonId === 'rel_mul' || selectedLessonId === 'mixed');
+
+  // مثال المستخدم: عند القسمة على ٢/٥/١٠ نعرض فقط: اكتشف/وزّع/أسئلة/مهارة
+  const onlyFixedDiv = (selectedLessonId === 'div2' || selectedLessonId === 'div5' || selectedLessonId === 'div10');
+  const showVocab = !onlyFixedDiv;
+
+  setTabVisible('v-family', showFamily);
+  setTabVisible('v-vocab', showVocab);
+
+  // إخفاء زر الذهاب لعائلة الحقائق داخل المفردات عند عدم إظهارها
+  document.querySelectorAll('[data-go="v-family"]').forEach(btn=>{
+    btn.style.display = showFamily ? '' : 'none';
+  });
+
+  // لو كان المستخدم على تبويب تم إخفاؤه، نعيده لأول تبويب ظاهر
+  const current = document.querySelector('.tab.active')?.dataset.view;
+  if (current){
+    const tab = tabs.find(t => t.dataset.view === current);
+    if (tab && tab.style.display === 'none'){
+      setView(firstVisibleView());
+    }
+  }
+}
+
+/* =========================
+   تغذية راجعة
+========================= */
+function feedbackBox(el, type, title, bodyHTML){
+  el.className = `feedback ${type || ''}`.trim();
+  el.style.display = 'block';
+  el.innerHTML = `<h3>${title}</h3><div class="mini">${bodyHTML}</div>`;
+}
+
+/* =========================
+   شرح القسمة
+========================= */
+function explainDivision(dividend, divisor){
+  const q = dividend / divisor;
+  const bullets = [];
+  bullets.push(`<li><b>المقسوم</b>: ${showNum(dividend)} (عدد الأشياء كلها).</li>`);
+  bullets.push(`<li><b>المقسوم عليه</b>: ${showNum(divisor)} (عدد المجموعات/الأشخاص).</li>`);
+  bullets.push(`<li><b>ناتج القسمة</b>: ${showNum(q)} (كم في كل مجموعة).</li>`);
+  bullets.push(`<li><b>تحقق بالضرب</b>: ${toArabicDigits(divisor)} × ${toArabicDigits(q)} = ${toArabicDigits(dividend)}</li>`);
+
+  let t = dividend;
+  const steps = [];
+  for (let i=0; i<Math.min(q, 8); i++){
+    steps.push(`${toArabicDigits(t)} − ${toArabicDigits(divisor)} = ${toArabicDigits(t - divisor)}`);
+    t -= divisor;
+  }
+  if (q > 8) steps.push(`... (نكرر حتى نصل إلى ٠)`);
+  steps.push(`نصل إلى <b>${toArabicDigits(0)}</b> بعد ${toArabicDigits(q)} مرات.`);
+  bullets.push(`<li><b>تحقق بالطرح المتكرر</b>: ${steps.join(' ، ')}</li>`);
+  return bullets;
+}
+
+/* =========================
+   أدوات مساعدة
+========================= */
+function randInt(min, max){ return Math.floor(Math.random() * (max - min + 1)) + min; }
+function shuffle(arr){
+  for (let i = arr.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+/* =========================
+   (★) اختيار الدرس — Dropdown
+========================= */
+const LESSONS = [
+  {id:'mixed',    name:'كل الدروس (متنوع)', hint:'أسئلة متنوعة تغطي جميع الدروس.'},
+  {id:'prep',     name:'التهيئة', hint:'معنى القسمة، الرمز ÷، وتمييز المقسوم/المقسوم عليه/ناتج القسمة.'},
+  {id:'concept',  name:'مفهوم القسمة', hint:'توزيع بالتساوي ومجموعات متساوية (بدون بواقي).'},
+  {id:'rel_sub',  name:'علاقة القسمة بالطرح', hint:'حل القسمة بالطرح المتكرر حتى نصل إلى ٠.'},
+  {id:'rel_mul',  name:'علاقة القسمة بالضرب', hint:'القسمة عكس الضرب + عائلة الحقائق.'},
+  {id:'div2',     name:'القسمة على ٢', hint:'تدريب مركز على القسمة على ٢.'},
+  {id:'div5',     name:'القسمة على ٥', hint:'تدريب مركز على القسمة على ٥.'},
+  {id:'div10',    name:'القسمة على ١٠', hint:'تدريب مركز على القسمة على ١٠.'},
+  {id:'zero_one', name:'القسمة مع الصفر وعلى الواحد', hint:'قواعد: ٠ ÷ عدد = ٠، عدد ÷ ١ = العدد، عدد ÷ نفسه = ١، ولا يمكن القسمة على ٠.'},
+];
+
+const lessonSelect = document.getElementById('lessonSelect');
+const lessonLabel = document.getElementById('lessonLabel');
+const lessonHint = document.getElementById('lessonHint');
+
+function lessonById(id){ return LESSONS.find(l => l.id === id) || LESSONS[0]; }
+
+function updateLessonBadges(){
+  const l = lessonById(selectedLessonId);
+  lessonLabel.textContent = l.name;
+  lessonHint.textContent = l.hint;
+
+  document.querySelectorAll('[data-lesson-label]').forEach(el=>{
+    el.textContent = l.name;
+  });
+
+  try{ localStorage.setItem('division_lesson', selectedLessonId); }catch(e){}
+}
+
+function initLessonSelect(){
+  lessonSelect.innerHTML = '';
+  LESSONS.forEach(l=>{
+    const opt = document.createElement('option');
+    opt.value = l.id;
+    opt.textContent = l.name;
+    lessonSelect.appendChild(opt);
+  });
+
+  try{
+    const saved = localStorage.getItem('division_lesson');
+    if (saved && LESSONS.some(x=>x.id===saved)) selectedLessonId = saved;
+  }catch(e){}
+
+  lessonSelect.value = selectedLessonId;
+  updateLessonBadges();
+}
+
+/* =========================
+   (1) اكتشف معنى القسمة
+========================= */
+const dTotal = document.getElementById('d-total');
+const dGroups = document.getElementById('d-groups');
+const dTotalVal = document.getElementById('d-total-val');
+const dGroupsVal = document.getElementById('d-groups-val');
+const dEq = document.getElementById('d-eq');
+const dExplain = document.getElementById('d-explain');
+const dGroupsUI = document.getElementById('d-groups-ui');
+
+function renderGroups(total, groups, each, notEqual){
+  dGroupsUI.innerHTML = '';
+  const counts = Array.from({length: groups}, ()=>0);
+
+  if (!notEqual){
+    for (let g=0; g<groups; g++) counts[g] = each;
+  } else {
+    let remaining = total;
+    let idx = 0;
+    while(remaining>0){
+      counts[idx % groups]++;
+      remaining--;
+      idx++;
+    }
+  }
+
+  for (let i=0;i<groups;i++){
+    const box = document.createElement('div');
+    box.className = 'groupBox';
+
+    const title = document.createElement('div');
+    title.className = 'groupTitle';
+    title.innerHTML = `<span>مجموعة ${toArabicDigits(i+1)}</span><span>${toArabicDigits(counts[i])}</span>`;
+
+    const dots = document.createElement('div');
+    dots.className = 'dots';
+    for (let k=0;k<counts[i];k++){
+      const d = document.createElement('div');
+      d.className = 'dotItem';
+      dots.appendChild(d);
+    }
+
+    box.appendChild(title);
+    box.appendChild(dots);
+    dGroupsUI.appendChild(box);
+  }
+}
+
+function renderDiscover(){
+  let total = Number(dTotal.value);
+  let groups = Number(dGroups.value);
+
+  dTotalVal.textContent = toArabicDigits(total);
+  dGroupsVal.textContent = toArabicDigits(groups);
+
+  document.getElementById('d-k-total').textContent = toArabicDigits(total);
+  document.getElementById('d-k-groups').textContent = toArabicDigits(groups);
+
+  const summary = document.getElementById('d-summary');
+  if (groups === 0){
+    feedbackBox(summary, 'bad', 'تنبيه', 'لا يمكن القسمة على الصفر.');
+    dEq.textContent = '';
+    dExplain.innerHTML = '';
+    dGroupsUI.innerHTML = '';
+    return;
+  }
+
+  const divisible = (total % groups === 0);
+  if (!divisible){
+    const qFloor = Math.floor(total / groups);
+    dEq.innerHTML = `📌 هذا المثال <b>ليس</b> توزيعًا متساويًا لأن <b>${toArabicDigits(total)}</b> لا يقبل القسمة بالتساوي على <b>${toArabicDigits(groups)}</b>.`;
+    dExplain.innerHTML = `
+      <li>جرّب الضغط على زر <b>اجعلها قابلة للقسمة</b> لتعديل العدد.</li>
+      <li>أو غيّر عدد الأشياء/المجموعات حتى يصبح التوزيع متساويًا.</li>
+    `;
+    renderGroups(total, groups, qFloor, true);
+    summary.className = 'feedback warn';
+    summary.style.display = 'block';
+    summary.querySelector('h3').textContent = 'ملاحظة';
+    return;
+  }
+
+  const q = total / groups;
+  dEq.innerHTML = `<b>${toArabicDigits(total)} ÷ ${toArabicDigits(groups)} = ${toArabicDigits(q)}</b> <span style="color:var(--muted)"> (أي في كل مجموعة ${toArabicDigits(q)} عنصر)</span>`;
+  dExplain.innerHTML = explainDivision(total, groups).join('');
+  summary.className = 'feedback good';
+  summary.style.display = 'block';
+  renderGroups(total, groups, q, false);
+}
+
+dTotal.addEventListener('input', renderDiscover);
+dGroups.addEventListener('input', renderDiscover);
+
+document.getElementById('d-make-divisible').addEventListener('click', ()=>{
+  let total = Number(dTotal.value);
+  const groups = Number(dGroups.value);
+  if (groups === 0) return;
+  if (total === 0){ total = groups; }
+  const q = Math.max(1, Math.round(total / groups));
+  dTotal.value = q * groups;
+  renderDiscover();
+});
+
+document.getElementById('d-random').addEventListener('click', ()=>{
+  const groups = randInt(2, 6);
+  const each = randInt(2, 7);
+  dGroups.value = groups;
+  dTotal.value = groups * each;
+  renderDiscover();
+});
+
+function applyLessonDefaults(){
+  if (selectedLessonId === 'div2'){ dGroups.value = 2; dTotal.value = 12; }
+  else if (selectedLessonId === 'div5'){ dGroups.value = 5; dTotal.value = 25; }
+  else if (selectedLessonId === 'div10'){ dGroups.value = 10; dTotal.value = 40; }
+  else if (selectedLessonId === 'zero_one'){ dGroups.value = 1; dTotal.value = 12; }
+  else if (selectedLessonId === 'rel_sub'){ dGroups.value = 3; dTotal.value = 12; }
+  else if (selectedLessonId === 'rel_mul'){ dGroups.value = 4; dTotal.value = 20; }
+  else { dGroups.value = 3; dTotal.value = 12; }
+  renderDiscover();
+}
+
+lessonSelect.addEventListener('change', ()=>{
+  selectedLessonId = lessonSelect.value;
+  updateLessonBadges();
+  applyTabVisibility();
+
+  applyLessonDefaults();
+  newDistributeGame();
+  renderQuestion();
+  newOperationQ();
+});
+
+document.getElementById('lessonReset').addEventListener('click', ()=>{
+  selectedLessonId = 'mixed';
+  lessonSelect.value = selectedLessonId;
+  updateLessonBadges();
+  applyTabVisibility();
+
+  applyLessonDefaults();
+  newDistributeGame();
+  renderQuestion();
+  newOperationQ();
+});
+
+/* =========================
+   (2) لعبة وزّع بالتساوي — حسب الدرس
+========================= */
+const gUI = document.getElementById('g-ui');
+const gHint = document.getElementById('g-hint');
+const gText = document.getElementById('g-text');
+const gAnswer = document.getElementById('g-answer');
+const gFeedback = document.getElementById('g-feedback');
+
+let game = { total: 12, groups: 3, each: 4, dealt: 0, turn: 0, counts: [], context: '' };
+
+const contexts = [
+  (t,g)=>`معك ${toArabicDigits(t)} قطعة حلوى، وتريد توزيعها بالتساوي على ${toArabicDigits(g)} أطفال. كم قطعة لكل طفل؟`,
+  (t,g)=>`في الصف ${toArabicDigits(t)} قلمًا، سنقسمها بالتساوي على ${toArabicDigits(g)} مجموعات. كم قلمًا لكل مجموعة؟`,
+  (t,g)=>`معك ${toArabicDigits(t)} ريالًا، ستوزعها بالتساوي على ${toArabicDigits(g)} أصدقاء. كم ريالًا لكل صديق؟`,
+  (t,g)=>`لديك ${toArabicDigits(t)} ملصقًا، وتريد وضعها بالتساوي في ${toArabicDigits(g)} دفاتر. كم ملصقًا في كل دفتر؟`
+];
+
+function renderDistributeUI(){
+  gUI.innerHTML = '';
+  for (let i=0;i<game.groups;i++){
+    const box = document.createElement('div');
+    box.className = 'groupBox';
+
+    const title = document.createElement('div');
+    title.className = 'groupTitle';
+    title.innerHTML = `<span>مجموعة ${toArabicDigits(i+1)}</span><span>${toArabicDigits(game.counts[i])}</span>`;
+
+    const dots = document.createElement('div');
+    dots.className = 'dots';
+    for (let k=0;k<game.counts[i];k++){
+      const d = document.createElement('div');
+      d.className = 'dotItem';
+      dots.appendChild(d);
+    }
+
+    box.appendChild(title);
+    box.appendChild(dots);
+    gUI.appendChild(box);
+  }
+}
+
+function newDistributeGame(){
+  const L = selectedLessonId;
+
+  if (L === 'div2' || L === 'div5' || L === 'div10'){
+    game.groups = (L === 'div2') ? 2 : (L === 'div5') ? 5 : 10;
+    game.each = randInt(2, 6);
+    game.total = game.groups * game.each;
+    game.context = contexts[randInt(0, contexts.length-1)](game.total, game.groups);
+  }
+  else if (L === 'zero_one'){
+    const kind = ['zeroDiv', 'divByOne', 'sameNumber'][randInt(0,2)];
+    if (kind === 'zeroDiv'){
+      game.groups = randInt(2, 6);
+      game.total = 0;
+      game.each = 0;
+      game.context = `لدينا ${toArabicDigits(0)} عنصرًا نوزعها على ${toArabicDigits(game.groups)} مجموعات. كم في كل مجموعة؟`;
+    } else if (kind === 'divByOne'){
+      game.groups = 1;
+      game.each = randInt(3, 15);
+      game.total = game.each;
+      game.context = `لدينا ${toArabicDigits(game.total)} عنصرًا، سنقسمها على ${toArabicDigits(1)} مجموعة. كم في المجموعة؟`;
+    } else {
+      game.groups = randInt(2, 10);
+      game.total = game.groups;
+      game.each = 1;
+      game.context = `لدينا ${toArabicDigits(game.total)} عنصرًا، سنقسمها على ${toArabicDigits(game.groups)} مجموعات (نفس العدد). كم في كل مجموعة؟`;
+    }
+  }
+  else{
+    game.groups = randInt(2, 6);
+    game.each = randInt(2, 7);
+    game.total = game.groups * game.each;
+
+    if (L === 'rel_sub'){
+      game.context = `للتذكير بالطرح المتكرر: نطرح ${toArabicDigits(game.groups)} كل مرة حتى نصل إلى ٠. ${contexts[0](game.total, game.groups)}`;
+    } else {
+      game.context = contexts[randInt(0, contexts.length-1)](game.total, game.groups);
+    }
+  }
+
+  game.dealt = 0;
+  game.turn = 0;
+  game.counts = Array.from({length: game.groups}, ()=>0);
+
+  gText.textContent = game.context;
+  gHint.textContent = `وزّع ${toArabicDigits(game.total)} عنصرًا على ${toArabicDigits(game.groups)} مجموعات بالتساوي.`;
+  gAnswer.value = '';
+  gFeedback.style.display = 'none';
+  renderDistributeUI();
+}
+
+function dealOne(){
+  if (game.dealt >= game.total) return;
+  const idx = game.turn % game.groups;
+  game.counts[idx]++;
+  game.dealt++;
+  game.turn++;
+  renderDistributeUI();
+}
+function autoDeal(){ while(game.dealt < game.total) dealOne(); }
+function resetDeal(){
+  game.dealt = 0;
+  game.turn = 0;
+  game.counts = Array.from({length: game.groups}, ()=>0);
+  renderDistributeUI();
+  gFeedback.style.display = 'none';
+}
+
+function checkDistribute(){
+  const ans = parseStudentNumber(gAnswer.value);
+  const correct = game.each;
+
+  if (!Number.isFinite(ans)){
+    feedbackBox(gFeedback, 'warn', 'تنبيه', 'اكتب رقمًا صحيحًا (يمكنك كتابة الأرقام العربية مثل ٤).');
+    return;
+  }
+
+  if (ans === correct){
+    markCorrect();
+    feedbackBox(
+      gFeedback,
+      'good',
+      'أحسنت ✅',
+      `الإجابة صحيحة: <b>${toArabicDigits(game.total)} ÷ ${toArabicDigits(game.groups)} = ${toArabicDigits(correct)}</b>.<br>
+       <ul class="bullets">${(game.groups !== 0 ? explainDivision(game.total, game.groups).join('') : '')}</ul>
+       <div class="mini">🔗 ربط بالواقع: لأننا وزّعنا الأشياء <b>بالتساوي</b>، فكل مجموعة حصلت على نفس العدد.</div>`
+    );
+  }else{
+    markWrong();
+    feedbackBox(
+      gFeedback,
+      'bad',
+      'حاول مرة أخرى ✋',
+      `الإجابة غير صحيحة.<br>
+       <b>الصحيح:</b> ${toArabicDigits(game.total)} ÷ ${toArabicDigits(game.groups)} = ${toArabicDigits(correct)}.<br>
+       <ul class="bullets">${(game.groups !== 0 ? explainDivision(game.total, game.groups).join('') : '')}</ul>`
+    );
+  }
+}
+
+document.getElementById('g-new').addEventListener('click', newDistributeGame);
+document.getElementById('g-deal').addEventListener('click', dealOne);
+document.getElementById('g-auto').addEventListener('click', autoDeal);
+document.getElementById('g-reset').addEventListener('click', resetDeal);
+document.getElementById('g-check').addEventListener('click', checkDistribute);
+
+/* =========================
+   (3) أسئلة اختيار من متعدد — حسب الدرس
+========================= */
+const qText = document.getElementById('q-text');
+const qChoices = document.getElementById('q-choices');
+const qFeedback = document.getElementById('q-feedback');
+let currentQ = null;
+
+function makeNumericChoices(answer){
+  const choices = new Set([answer]);
+  while(choices.size < 4){
+    const cand = Math.max(0, answer + randInt(-3, 4));
+    choices.add(cand);
+  }
+  return shuffle(Array.from(choices)).map(n=>({ value:n, label: showNum(n) }));
+}
+function pickCorrectLabel(q){
+  const c = q.choices.find(x=>x.value===q.answerValue);
+  return c ? c.label : (typeof q.answerValue === 'number' ? showNum(q.answerValue) : String(q.answerValue));
+}
+
+function buildPrepQuestion(){
+  const kind = ['symbol','meaning','termDividend','termDivisor','termQuotient'][randInt(0,4)];
+  const eq = `<b>${toArabicDigits(12)} ÷ ${toArabicDigits(3)} = ${toArabicDigits(4)}</b>`;
+
+  if (kind === 'symbol'){
+    return {
+      promptHTML: `ما رمز القسمة؟`,
+      realityHTML: `عندما نوزّع الأشياء بالتساوي نستخدم رمز القسمة.`,
+      answerValue: '÷',
+      choices: shuffle([
+        {value:'÷', label:'<span style="font-size:1.4rem">÷</span>'},
+        {value:'×', label:'<span style="font-size:1.4rem">×</span>'},
+        {value:'+', label:'<span style="font-size:1.4rem">+</span>'},
+        {value:'−', label:'<span style="font-size:1.4rem">−</span>'},
+      ]),
+      explainHTML: `<li>رمز القسمة هو <b>÷</b>.</li><li>القسمة تعني توزيع الأشياء بالتساوي.</li>`
+    };
+  }
+
+  if (kind === 'meaning'){
+    return {
+      promptHTML: `القسمة تعني:`,
+      realityHTML: `مثل توزيع ${toArabicDigits(12)} حلوى على ${toArabicDigits(3)} أطفال بالتساوي.`,
+      answerValue: 'توزيع الأشياء بالتساوي',
+      choices: shuffle([
+        {value:'توزيع الأشياء بالتساJB'?0: 'توزيع الأشياء بالتساوي', label:'توزيع الأشياء بالتساوي'},
+        {value:'جمع الأشياء', label:'جمع الأشياء'},
+        {value:'طرح الأشياء', label:'طرح الأشياء'},
+        {value:'تكرار الجمع', label:'تكرار الجمع'},
+      ]),
+      explainHTML: `<li>القسمة = <b>توزيع بالتساوي</b> أو <b>مجموعات متساوية</b>.</li>`
+    };
+  }
+
+  if (kind === 'termDividend'){
+    return {
+      promptHTML: `في ${eq}، العدد ${toArabicDigits(12)} يسمى:`,
+      realityHTML: `هو عدد الأشياء كلها قبل التوزيع.`,
+      answerValue: 'المقسوم',
+      choices: shuffle([
+        {value:'المقسوم', label:'المقسوم'},
+        {value:'المقسوم عليه', label:'المقسوم عليه'},
+        {value:'ناتج القسمة', label:'ناتج القسمة'},
+        {value:'الباقي', label:'الباقي'},
+      ]),
+      explainHTML: `<li><b>المقسوم</b> هو العدد الذي نوزعه (عدد الأشياء كلها).</li>`
+    };
+  }
+
+  if (kind === 'termDivisor'){
+    return {
+      promptHTML: `في ${eq}، العدد ${toArabicDigits(3)} يسمى:`,
+      realityHTML: `هو عدد المجموعات/الأشخاص الذين نوزع عليهم.`,
+      answerValue: 'المقسوم عليه',
+      choices: shuffle([
+        {value:'المقسوم', label:'المقسوم'},
+        {value:'المقسوم عليه', label:'المقسوم عليه'},
+        {value:'ناتج القسمة', label:'ناتج القسمة'},
+        {value:'الباقي', label:'الباقي'},
+      ]),
+      explainHTML: `<li><b>المقسوم عليه</b> هو عدد المجموعات أو الأشخاص.</li>`
+    };
+  }
+
+  return {
+    promptHTML: `في ${eq}، العدد ${toArabicDigits(4)} يسمى:`,
+    realityHTML: `هو عدد الأشياء في كل مجموعة بعد التوزيع.`,
+    answerValue: 'ناتج القسمة',
+    choices: shuffle([
+      {value:'المقسوم', label:'المقسوم'},
+      {value:'المقسوم عليه', label:'المقسوم عليه'},
+      {value:'ناتج القسمة', label:'ناتج القسمة'},
+      {value:'الباقي', label:'الباقي'},
+    ]),
+    explainHTML: `<li><b>ناتج القسمة</b> هو كم في كل مجموعة.</li>`
+  };
+}
+
+function buildConceptQuestion(){
+  const divisor = [2,3,4,5,6][randInt(0,4)];
+  const q = randInt(2, 9);
+  const dividend = divisor * q;
+  return {
+    promptHTML: `احسب: <b>${toArabicDigits(dividend)} ÷ ${toArabicDigits(divisor)}</b> = ؟`,
+    realityHTML: `توزيع ${toArabicDigits(dividend)} عنصرًا على ${toArabicDigits(divisor)} مجموعات بالتساوي.`,
+    answerValue: q,
+    choices: makeNumericChoices(q),
+    explainHTML: explainDivision(dividend, divisor).join('')
+  };
+}
+
+function buildRelSubQuestion(){
+  const divisor = [2,3,4,5,6][randInt(0,4)];
+  const q = randInt(2, 8);
+  const dividend = divisor * q;
+
+  let t = dividend;
+  const steps = [];
+  for (let i=0;i<Math.min(q,8);i++){
+    steps.push(`${toArabicDigits(t)} − ${toArabicDigits(divisor)} = ${toArabicDigits(t-divisor)}`);
+    t -= divisor;
+  }
+
+  return {
+    promptHTML: `باستخدام الطرح المتكرر: نطرح <b>${toArabicDigits(divisor)}</b> في كل مرة من <b>${toArabicDigits(dividend)}</b> حتى نصل إلى <b>٠</b>. كم مرة نطرح؟`,
+    realityHTML: `هذا يعني: كم مجموعة من ${toArabicDigits(divisor)} داخل ${toArabicDigits(dividend)}؟`,
+    answerValue: q,
+    choices: makeNumericChoices(q),
+    explainHTML: `
+      <li>نكرر الطرح: ${steps.join(' ، ')}.</li>
+      <li>وصلنا إلى ٠ بعد <b>${toArabicDigits(q)}</b> مرات.</li>
+      <li>إذن: <b>${toArabicDigits(dividend)} ÷ ${toArabicDigits(divisor)} = ${toArabicDigits(q)}</b>.</li>
+    `
+  };
+}
+
+function buildRelMulQuestion(){
+  const a = [2,3,4,5,6,10][randInt(0,5)];
+  const b = randInt(2, 9);
+  const c = a * b;
+  const askDivisor = (Math.random() < 0.5);
+  const divisor = askDivisor ? a : b;
+  const answer = askDivisor ? b : a;
+
+  return {
+    promptHTML: `إذا كان <b>${toArabicDigits(a)} × ${toArabicDigits(b)} = ${toArabicDigits(c)}</b>، فكم يساوي <b>${toArabicDigits(c)} ÷ ${toArabicDigits(divisor)}</b> ؟`,
+    realityHTML: `القسمة عكس الضرب: نعود من الناتج إلى أحد العوامل.`,
+    answerValue: answer,
+    choices: makeNumericChoices(answer),
+    explainHTML: `
+      <li>لأن ${toArabicDigits(a)} × ${toArabicDigits(b)} = ${toArabicDigits(c)}.</li>
+      <li>إذن: ${toArabicDigits(c)} ÷ ${toArabicDigits(divisor)} = ${toArabicDigits(answer)}.</li>
+      <li>تحقق: ${toArabicDigits(divisor)} × ${toArabicDigits(answer)} = ${toArabicDigits(c)}.</li>
+    `
+  };
+}
+
+function buildFixedDivQuestion(divisor){
+  const q = (divisor === 10) ? randInt(1, 9) : randInt(2, 9);
+  const dividend = divisor * q;
+  return {
+    promptHTML: `احسب: <b>${toArabicDigits(dividend)} ÷ ${toArabicDigits(divisor)}</b> = ؟`,
+    realityHTML: `توزيع ${toArabicDigits(dividend)} على ${toArabicDigits(divisor)} مجموعات بالتساوي.`,
+    answerValue: q,
+    choices: makeNumericChoices(q),
+    explainHTML: explainDivision(dividend, divisor).join('')
+  };
+}
+
+function buildZeroOneQuestion(){
+  const kind = ['zeroOver', 'overOne', 'sameOver', 'noZeroDiv'][randInt(0,3)];
+
+  if (kind === 'noZeroDiv'){
+    return {
+      promptHTML: `هل يمكن القسمة على الصفر؟`,
+      realityHTML: `لا يمكن توزيع أي عدد على <b>٠</b> مجموعات.`,
+      answerValue: 'لا يمكن',
+      choices: shuffle([
+        {value:'لا يمكن', label:'لا يمكن'},
+        {value:'يمكن دائمًا', label:'يمكن دائمًا'},
+        {value:'أحيانًا', label:'أحيانًا'},
+        {value:'تعطي صفرًا دائمًا', label:'تعطي صفرًا دائمًا'},
+      ]),
+      explainHTML: `<li><b>لا يمكن القسمة على الصفر</b>.</li>`
+    };
+  }
+
+  if (kind === 'zeroOver'){
+    const d = [2,3,4,5,6,10][randInt(0,5)];
+    return {
+      promptHTML: `احسب: <b>${toArabicDigits(0)} ÷ ${toArabicDigits(d)}</b> = ؟`,
+      realityHTML: `عند توزيع “لا شيء” على مجموعات… سيكون “لا شيء” في كل مجموعة.`,
+      answerValue: 0,
+      choices: makeNumericChoices(0),
+      explainHTML: `<li>${toArabicDigits(0)} ÷ ${toArabicDigits(d)} = <b>${toArabicDigits(0)}</b>.</li>`
+    };
+  }
+
+  if (kind === 'overOne'){
+    const n = randInt(2, 20);
+    return {
+      promptHTML: `احسب: <b>${toArabicDigits(n)} ÷ ${toArabicDigits(1)}</b> = ؟`,
+      realityHTML: `تقسيم عدد على ١ يعني نفس العدد.`,
+      answerValue: n,
+      choices: makeNumericChoices(n),
+      explainHTML: `<li>أي عدد ÷ ١ = نفس العدد.</li><li>${toArabicDigits(n)} ÷ ١ = <b>${toArabicDigits(n)}</b>.</li>`
+    };
+  }
+
+  const n = randInt(2, 12);
+  return {
+    promptHTML: `احسب: <b>${toArabicDigits(n)} ÷ ${toArabicDigits(n)}</b> = ؟`,
+    realityHTML: `عند توزيع ${toArabicDigits(n)} عنصرًا على ${toArabicDigits(n)} مجموعات… في كل مجموعة عنصر واحد.`,
+    answerValue: 1,
+    choices: makeNumericChoices(1),
+    explainHTML: `<li>أي عدد (غير صفر) ÷ نفسه = <b>١</b>.</li>`
+  };
+}
+
+function buildQuestionForLesson(lessonId){
+  if (lessonId === 'prep') return buildPrepQuestion();
+  if (lessonId === 'concept') return buildConceptQuestion();
+  if (lessonId === 'rel_sub') return buildRelSubQuestion();
+  if (lessonId === 'rel_mul') return buildRelMulQuestion();
+  if (lessonId === 'div2') return buildFixedDivQuestion(2);
+  if (lessonId === 'div5') return buildFixedDivQuestion(5);
+  if (lessonId === 'div10') return buildFixedDivQuestion(10);
+  if (lessonId === 'zero_one') return buildZeroOneQuestion();
+  return buildConceptQuestion();
+}
+
+function buildQuestion(){
+  if (selectedLessonId === 'mixed'){
+    const pool = ['prep','concept','rel_sub','rel_mul','div2','div5','div10','zero_one'];
+    const pick = pool[randInt(0, pool.length-1)];
+    return buildQuestionForLesson(pick);
+  }
+  return buildQuestionForLesson(selectedLessonId);
+}
+
+function renderQuestion(){
+  currentQ = buildQuestion();
+  qText.innerHTML = `${currentQ.promptHTML}
+    <div style="margin-top:8px;color:var(--muted)">🔗 ربط بالواقع: ${currentQ.realityHTML}</div>`;
+  qChoices.innerHTML = '';
+  qFeedback.style.display = 'none';
+
+  currentQ.choices.forEach(ch=>{
+    const b = document.createElement('div');
+    b.className = 'choice';
+    b.innerHTML = ch.label;
+    b.addEventListener('click', ()=> chooseAnswer(ch.value));
+    qChoices.appendChild(b);
+  });
+}
+
+function chooseAnswer(val){
+  const correct = currentQ.answerValue;
+  const correctLabel = pickCorrectLabel(currentQ);
+
+  if (val === correct){
+    markCorrect();
+    feedbackBox(
+      qFeedback,
+      'good',
+      'إجابة صحيحة ✅',
+      `أحسنت! الإجابة هي <b>${correctLabel}</b>.<br>
+       <ul class="bullets">${currentQ.explainHTML}</ul>`
+    );
+  } else {
+    markWrong();
+    feedbackBox(
+      qFeedback,
+      'bad',
+      'ليست صحيحة ✋',
+      `الإجابة الصحيحة هي <b>${correctLabel}</b>.<br>
+       <ul class="bullets">${currentQ.explainHTML}</ul>`
+    );
+  }
+}
+
+document.getElementById('q-new').addEventListener('click', renderQuestion);
+
+/* =========================
+   (4) عائلة الحقائق
+========================= */
+const fEq1 = document.getElementById('f-eq1');
+const fEq2 = document.getElementById('f-eq2');
+const fEq3 = document.getElementById('f-eq3');
+const fEq4 = document.getElementById('f-eq4');
+const fA1 = document.getElementById('f-a1');
+const fA2 = document.getElementById('f-a2');
+const fA3 = document.getElementById('f-a3');
+const fA4 = document.getElementById('f-a4');
+const fFeedback = document.getElementById('f-feedback');
+const fReal = document.getElementById('f-real');
+
+let fam = { a: 24, b: 6, c: 4 };
+
+function newFamily(){
+  fam.b = [2,3,4,5,6,10][randInt(0,5)];
+  fam.c = randInt(2, 9);
+  fam.a = fam.b * fam.c;
+
+  fEq1.innerHTML = `${toArabicDigits(fam.b)} × ${toArabicDigits(fam.c)} =`;
+  fEq2.innerHTML = `${toArabicDigits(fam.c)} × ${toArabicDigits(fam.b)} =`;
+  fEq3.innerHTML = `${toArabicDigits(fam.a)} ÷ ${toArabicDigits(fam.b)} =`;
+  fEq4.innerHTML = `${toArabicDigits(fam.a)} ÷ ${toArabicDigits(fam.c)} =`;
+
+  [fA1,fA2,fA3,fA4].forEach(x=>x.value='');
+  fFeedback.style.display = 'none';
+
+  fReal.innerHTML = `مثال واقعي: إذا كان لدينا <b>${toArabicDigits(fam.b)}</b> مجموعات، وفي كل مجموعة <b>${toArabicDigits(fam.c)}</b> أشياء، فالمجموع <b>${toArabicDigits(fam.a)}</b>.`;
+}
+
+function checkFamily(){
+  const a1 = parseStudentNumber(fA1.value);
+  const a2 = parseStudentNumber(fA2.value);
+  const a3 = parseStudentNumber(fA3.value);
+  const a4 = parseStudentNumber(fA4.value);
+
+  const ok = a1 === fam.a && a2 === fam.a && a3 === fam.c && a4 === fam.b;
+
+  if (ok){
+    markCorrect();
+    feedbackBox(
+      fFeedback,
+      'good',
+      'ممتاز ✅',
+      `أكملت عائلة الحقائق بشكل صحيح!<br>
+       <ul class="bullets">
+         <li>${toArabicDigits(fam.b)} × ${toArabicDigits(fam.c)} = ${toArabicDigits(fam.a)}</li>
+         <li>${toArabicDigits(fam.c)} × ${toArabicDigits(fam.b)} = ${toArabicDigits(fam.a)}</li>
+         <li>${toArabicDigits(fam.a)} ÷ ${toArabicDigits(fam.b)} = ${toArabicDigits(fam.c)}</li>
+         <li>${toArabicDigits(fam.a)} ÷ ${toArabicDigits(fam.c)} = ${toArabicDigits(fam.b)}</li>
+       </ul>`
+    );
+  } else {
+    markWrong();
+    feedbackBox(
+      fFeedback,
+      'bad',
+      'راجع الحل ✋',
+      `الحل الصحيح:<br>
+       <ul class="bullets">
+         <li>${toArabicDigits(fam.b)} × ${toArabicDigits(fam.c)} = ${toArabicDigits(fam.a)}</li>
+         <li>${toArabicDigits(fam.c)} × ${toArabicDigits(fam.b)} = ${toArabicDigits(fam.a)}</li>
+         <li>${toArabicDigits(fam.a)} ÷ ${toArabicDigits(fam.b)} = ${toArabicDigits(fam.c)}</li>
+         <li>${toArabicDigits(fam.a)} ÷ ${toArabicDigits(fam.c)} = ${toArabicDigits(fam.b)}</li>
+       </ul>`
+    );
+  }
+}
+
+document.getElementById('f-new').addEventListener('click', newFamily);
+document.getElementById('f-check').addEventListener('click', checkFamily);
+
+/* =========================
+   (5) أختار العملية المناسبة — حسب الدرس
+========================= */
+const oText = document.getElementById('o-text');
+const oAnswer = document.getElementById('o-answer');
+const oFeedback = document.getElementById('o-feedback');
+let opQ = null;
+let chosenOp = null;
+
+function setOpButtons(op){
+  const map = { div:'o-choose-div', mul:'o-choose-mul', sub:'o-choose-sub' };
+  ['div','mul','sub'].forEach(k=>{
+    const el = document.getElementById(map[k]);
+    el.classList.toggle('primary', op === k);
+  });
+}
+function chooseOp(op){ chosenOp = op; setOpButtons(op); }
+
+function makeDivOperation({fixedDivisor, addNote}){
+  const divisor = fixedDivisor ?? [2,3,4,5,6,10][randInt(0,5)];
+  const q = (divisor===10) ? randInt(1,9) : randInt(2,9);
+  const dividend = divisor * q;
+
+  const templates = [
+    `يوجد ${toArabicDigits(dividend)} كتابًا نريد توزيعها بالتساوي على ${toArabicDigits(divisor)} مجموعات. كم كتابًا في كل مجموعة؟ ${addNote}`,
+    `مع سارة ${toArabicDigits(dividend)} ريالًا، ستقسمها بالتساوي على ${toArabicDigits(divisor)} صديقات. كم ريالًا لكل صديقة؟ ${addNote}`,
+    `لدينا ${toArabicDigits(dividend)} قطعة، سنضعها بالتساوي في ${toArabicDigits(divisor)} صناديق. كم قطعة في كل صندوق؟ ${addNote}`
+  ];
+
+  opQ = {
+    correctOp:'div',
+    text: templates[randInt(0, templates.length-1)],
+    answer:q,
+    explain: explainDivision(dividend, divisor).join(''),
+    checkLine: `${toArabicDigits(divisor)} × ${toArabicDigits(q)} = ${toArabicDigits(dividend)}`
+  };
+
+  chosenOp = null;
+  oText.textContent = opQ.text;
+  oAnswer.value = '';
+  oFeedback.style.display = 'none';
+  setOpButtons(null);
+}
+
+function makeMulOperation(){
+  const groups = [2,3,4,5,6,10][randInt(0,5)];
+  const each = randInt(2, 9);
+  const total = groups * each;
+
+  const templates = [
+    `في كل مجموعة ${toArabicDigits(each)} طالبات، وعدد المجموعات ${toArabicDigits(groups)}. كم طالبة في المجموع؟`,
+    `يوجد ${toArabicDigits(groups)} علب، في كل علبة ${toArabicDigits(each)} كرة. كم كرة لدينا؟`
+  ];
+
+  opQ = {
+    correctOp:'mul',
+    text: templates[randInt(0, templates.length-1)],
+    answer: total,
+    explain: `
+      <li>هنا لدينا <b>عدد مجموعات</b> و<b>في كل مجموعة</b>.</li>
+      <li>إذن نستخدم <b>الضرب</b>: ${toArabicDigits(groups)} × ${toArabicDigits(each)} = ${toArabicDigits(total)}.</li>
+    `,
+    checkLine: `تحقق بالقسمة: ${toArabicDigits(total)} ÷ ${toArabicDigits(groups)} = ${toArabicDigits(each)}`
+  };
+
+  chosenOp = null;
+  oText.textContent = opQ.text;
+  oAnswer.value = '';
+  oFeedback.style.display = 'none';
+  setOpButtons(null);
+}
+
+function makeSubOperation(){
+  const start = randInt(12, 40);
+  const take = randInt(2, 12);
+  const left = start - take;
+
+  const templates = [
+    `كان مع أحمد ${toArabicDigits(start)} ريالًا، اشترى شيئًا بـ ${toArabicDigits(take)} ريالات. كم بقي معه؟`,
+    `لدى منى ${toArabicDigits(start)} ملصقًا، أعطت صديقتها ${toArabicDigits(take)} ملصقات. كم بقي؟`
+  ];
+
+  opQ = {
+    correctOp:'sub',
+    text: templates[randInt(0, templates.length-1)],
+    answer: left,
+    explain: `
+      <li>كلمات مثل: <b>بقي</b>، <b>أعطى</b>، <b>نقص</b> تدل على <b>الطرح</b>.</li>
+      <li>نحسب: ${toArabicDigits(start)} − ${toArabicDigits(take)} = ${toArabicDigits(left)}.</li>
+    `,
+    checkLine: `تحقق: ${toArabicDigits(left)} + ${toArabicDigits(take)} = ${toArabicDigits(start)}`
+  };
+
+  chosenOp = null;
+  oText.textContent = opQ.text;
+  oAnswer.value = '';
+  oFeedback.style.display = 'none';
+  setOpButtons(null);
+}
+
+function makeZeroOneOperation(){
+  const kind = ['zeroOver','overOne','sameOver'][randInt(0,2)];
+  if (kind === 'zeroOver'){
+    const d = [2,3,4,5,6,10][randInt(0,5)];
+    opQ = {
+      correctOp:'div',
+      text: `احسب: ${toArabicDigits(0)} ÷ ${toArabicDigits(d)} = ؟`,
+      answer: 0,
+      explain: `<li>${toArabicDigits(0)} ÷ ${toArabicDigits(d)} = <b>${toArabicDigits(0)}</b>.</li>`,
+      checkLine: `عند توزيع “لا شيء” ستكون النتيجة صفرًا.`
+    };
+  } else if (kind === 'overOne'){
+    const n = randInt(2, 20);
+    opQ = {
+      correctOp:'div',
+      text: `احسب: ${toArabicDigits(n)} ÷ ${toArabicDigits(1)} = ؟`,
+      answer: n,
+      explain: `<li>أي عدد ÷ ١ = نفس العدد.</li>`,
+      checkLine: `${toArabicDigits(n)} ÷ ١ = ${toArabicDigits(n)}`
+    };
+  } else {
+    const n = randInt(2, 12);
+    opQ = {
+      correctOp:'div',
+      text: `احسب: ${toArabicDigits(n)} ÷ ${toArabicDigits(n)} = ؟`,
+      answer: 1,
+      explain: `<li>أي عدد (غير صفر) ÷ نفسه = <b>١</b>.</li>`,
+      checkLine: `توزيع ${toArabicDigits(n)} على ${toArabicDigits(n)} مجموعات يعطي ١ في كل مجموعة.`
+    };
+  }
+
+  chosenOp = null;
+  oText.textContent = opQ.text;
+  oAnswer.value = '';
+  oFeedback.style.display = 'none';
+  setOpButtons(null);
+}
+
+function newOperationQ(){
+  const L = selectedLessonId;
+
+  if (L === 'mixed'){
+    const type = ['div','mul','sub'][randInt(0,2)];
+    if (type === 'sub') return makeSubOperation();
+    if (type === 'mul') return makeMulOperation();
+    return makeDivOperation({fixedDivisor:null, addNote:''});
+  }
+
+  if (L === 'div2')  return makeDivOperation({fixedDivisor:2, addNote:''});
+  if (L === 'div5')  return makeDivOperation({fixedDivisor:5, addNote:''});
+  if (L === 'div10') return makeDivOperation({fixedDivisor:10, addNote:''});
+  if (L === 'rel_sub') return makeDivOperation({fixedDivisor:null, addNote:'(يمكنك الحل بالطرح المتكرر)'});
+  if (L === 'rel_mul'){
+    return (Math.random()<0.5) ? makeMulOperation() : makeDivOperation({fixedDivisor:null, addNote:'(تحقق بالضرب)'});
+  }
+  if (L === 'zero_one') return makeZeroOneOperation();
+
+  return makeDivOperation({fixedDivisor:null, addNote:''});
+}
+
+function checkOperation(){
+  if (!chosenOp){
+    feedbackBox(oFeedback, 'warn', 'اختر العملية أولاً', 'اضغط على أحد الأزرار: قسمة ÷ أو ضرب × أو طرح −.');
+    return;
+  }
+  const ans = parseStudentNumber(oAnswer.value);
+  if (!Number.isFinite(ans)){
+    feedbackBox(oFeedback, 'warn', 'تنبيه', 'اكتب رقمًا صحيحًا (يمكنك كتابة الأرقام العربية مثل ٨).');
+    return;
+  }
+
+  const opOk = (chosenOp === opQ.correctOp);
+  const ansOk = (ans === opQ.answer);
+
+  if (opOk && ansOk){
+    markCorrect();
+    feedbackBox(
+      oFeedback,
+      'good',
+      'رائع جدًا ✅',
+      `اختيارك للعملية صحيح وإجابتك صحيحة: <b>${showNum(opQ.answer)}</b>.<br>
+       <ul class="bullets">${opQ.explain}</ul>
+       <div class="mini">تحقق: ${opQ.checkLine}</div>`
+    );
+  } else {
+    markWrong();
+    const opName = chosenOp === 'div' ? 'قسمة' : chosenOp === 'mul' ? 'ضرب' : 'طرح';
+    const correctName = opQ.correctOp === 'div' ? 'قسمة' : opQ.correctOp === 'mul' ? 'ضرب' : 'طرح';
+
+    feedbackBox(
+      oFeedback,
+      'bad',
+      'راجع الفكرة ✋',
+      `اخترت <b>${opName}</b>، بينما الأنسب هو <b>${correctName}</b>.<br>
+       <div class="mini">الإجابة الصحيحة: <b>${showNum(opQ.answer)}</b></div>
+       <ul class="bullets">${opQ.explain}</ul>
+       <div class="mini">تحقق: ${opQ.checkLine}</div>`
+    );
+  }
+}
+
+document.getElementById('o-new').addEventListener('click', newOperationQ);
+document.getElementById('o-choose-div').addEventListener('click', ()=>chooseOp('div'));
+document.getElementById('o-choose-mul').addEventListener('click', ()=>chooseOp('mul'));
+document.getElementById('o-choose-sub').addEventListener('click', ()=>chooseOp('sub'));
+document.getElementById('o-check').addEventListener('click', checkOperation);
+
+/* =========================
+   تشغيل أولي
+========================= */
+updateHUD();
+initLessonSelect();
+applyTabVisibility();
+
+applyLessonDefaults();
+newDistributeGame();
+renderQuestion();
+newFamily();
+newOperationQ();
+
+// Enter للتحقق
+gAnswer.addEventListener('keydown', (e)=>{ if (e.key === 'Enter') checkDistribute(); });
+oAnswer.addEventListener('keydown', (e)=>{ if (e.key === 'Enter') checkOperation(); });
+</script>
+</body>
+</html>
